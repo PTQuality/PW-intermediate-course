@@ -1,17 +1,16 @@
-import js from "@eslint/js";
 import globals from "globals";
+import pluginJs from "@eslint/js";
 import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
 
-export default defineConfig([
+export default [
+  { ignores: ["package-lock.json", "playwright-report/**", "test-results/**"] },
+  { files: ["**/*.ts"] },
+  { languageOptions: { globals: globals.node } },
+  pluginJs.configs.recommended,
+  ...tseslint.configs.recommended,
   {
-    files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
-    plugins: { js },
-    extends: ["js/recommended"],
-    languageOptions: { globals: globals.node },
     rules: {
-      "no-console": "warn",
+      "no-console": "error",
     },
   },
-  tseslint.configs.recommended,
-]);
+];
