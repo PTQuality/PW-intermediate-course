@@ -5,6 +5,7 @@
   "scripts": {
     "format": "npx prettier --write .",
     "format:check": "npx prettier . --check \"!**.ts\"",
+    "tsc:check": "npx tsc --noEmit --pretty --strict",
     "lint": "npx eslint . --ext .ts --max-warnings 0",
     "prepare": "husky",
     "test": "npx playwright test",
