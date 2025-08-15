@@ -1,5 +1,6 @@
 import { LoginPage } from '../../src/pages/login.page';
 import { WelcomePage } from '../../src/pages/welcome.page';
+import { testUser1 } from '../../src/test-data/user.data';
 import { expect, test } from '@playwright/test';
 
 test(
@@ -9,8 +10,8 @@ test(
     //Arrange
     const loginPage = new LoginPage(page);
 
-    const userEmail = 'Moses.Armstrong@Feest.ca';
-    const password = 'test1';
+    const userEmail = testUser1.userEmail;
+    const password = testUser1.userPassword;
     await loginPage.goto();
 
     //Act
