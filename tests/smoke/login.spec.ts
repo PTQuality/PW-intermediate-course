@@ -23,3 +23,26 @@ test(
     expect(title).toContain('Welcome');
   },
 );
+
+test(
+  'reject login with incorrect password GAD-R02-01',
+  { tag: '@GAD-R02-01' },
+  async ({ page }) => {
+    //Arrange
+    const loginPage = new LoginPage(page);
+
+    const userEmail = testUser1.userEmail;
+    const password = 'incorrectPassword';
+    await loginPage.goto();
+
+    //Act
+    await loginPage.login(userEmail, password);
+
+    //Assert
+    await expect
+      .soft(loginPage.loginError)
+      .toHaveText('Invalid username or password');
+    const title = await loginPage.title();
+    expect.soft(title).toContain('Login');
+  },
+);

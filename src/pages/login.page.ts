@@ -7,6 +7,8 @@ export class LoginPage extends BasePage {
   passwordTextbox: Locator;
   loginButton: Locator;
 
+  loginError: Locator;
+
   constructor(protected page: Page) {
     super(page);
     this.emailTextbox = this.page.getByRole('textbox', {
@@ -16,6 +18,7 @@ export class LoginPage extends BasePage {
       name: 'Enter Password',
     });
     this.loginButton = this.page.getByRole('button', { name: 'LogIn' });
+    this.loginError = this.page.getByTestId('login-error');
   }
 
   async login(email: string, password: string): Promise<void> {
