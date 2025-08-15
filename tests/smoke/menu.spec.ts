@@ -18,7 +18,7 @@ test.describe('Verify main menu buttons', () => {
     expect(title).toContain('Comments');
   });
   test(
-    'articles button navigates to articles page @GAD_R01_03',
+    'articles button navigates to articles page',
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
@@ -35,7 +35,7 @@ test.describe('Verify main menu buttons', () => {
     },
   );
   test(
-    'homepage button navigates to home page @GAD_R01_03',
+    'homepage button navigates to home page',
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
