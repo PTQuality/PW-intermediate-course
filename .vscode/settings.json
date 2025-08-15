@@ -4,5 +4,11 @@
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"
   },
-  "cSpell.words": ["domcontentloaded", "Przemek", "trivago"]
+  "cSpell.words": [
+    "domcontentloaded",
+    "firstname",
+    "lastname",
+    "Przemek",
+    "trivago"
+  ]
 }

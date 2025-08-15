@@ -13,4 +13,8 @@ export class BasePage {
     await this.page.waitForFunction(() => document.title !== '');
     return this.page.title();
   }
+
+  async waitForPageLoadURL(): Promise<void> {
+    await this.page.waitForURL(this.url);
+  }
 }
