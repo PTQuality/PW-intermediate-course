@@ -1,3 +1,4 @@
+import { LoginUser } from '../models/user.model';
 import { BasePage } from './base.page';
 import { Locator, Page } from '@playwright/test';
 
@@ -21,9 +22,21 @@ export class LoginPage extends BasePage {
     this.loginError = this.page.getByTestId('login-error');
   }
 
-  async login(email: string, password: string): Promise<void> {
-    await this.emailTextbox.fill(email);
-    await this.passwordTextbox.fill(password);
+  login(email: string, password: string): Promise<void>;
+  login(loginUser: LoginUser): Promise<void>;
+
+  async login(
+    emailOrLoginUser: string | LoginUser,
+    password?: string,
+  ): Promise<void> {
+    if (typeof emailOrLoginUser === 'string') {
+      await this.emailTextbox.fill(emailOrLoginUser);
+      await this.passwordTextbox.fill(password!);
+    } else {
+      await this.emailTextbox.fill(emailOrLoginUser.userEmail);
+      await this.passwordTextbox.fill(emailOrLoginUser.userPassword);
+    }
+
     await this.loginButton.click();
   }
 }
