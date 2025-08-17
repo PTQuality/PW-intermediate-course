@@ -1,4 +1,4 @@
-import { RegisterUser } from '../src/models/user.model';
+import { randomUser as randomUserData } from '../src/factories/user.factory';
 import { LoginPage } from '../src/pages/login.page';
 import { RegisterPage } from '../src/pages/register.page';
 import { WelcomePage } from '../src/pages/welcome.page';
@@ -10,12 +10,7 @@ test.describe('Verify register', () => {
     'register with correct data',
     { tag: ['@GAD-R03-01', '@GAD-R03-02', '@GAD-R03-03'] },
     async ({ page }) => {
-      const registerUserData: RegisterUser = {
-        userFirstName: faker.person.firstName().replace(/[^A-Za-z]/g, ''),
-        userLastName: faker.person.lastName().replace(/[^A-Za-z]/g, ''),
-        userEmail: '',
-        userPassword: faker.internet.password(),
-      };
+      const registerUserData = randomUserData();
 
       registerUserData.userEmail = faker.internet.email({
         firstName: registerUserData.userFirstName,
@@ -52,12 +47,8 @@ test.describe('Verify register', () => {
     'not register with incorrect data - not valid email',
     { tag: ['@GAD-R03-04'] },
     async ({ page }) => {
-      const registerUserData: RegisterUser = {
-        userFirstName: faker.person.firstName().replace(/[^A-Za-z]/g, ''),
-        userLastName: faker.person.lastName().replace(/[^A-Za-z]/g, ''),
-        userEmail: '#$&',
-        userPassword: faker.internet.password(),
-      };
+      const registerUserData = randomUserData();
+      registerUserData.userEmail = '#$&';
 
       const registerPage = new RegisterPage(page);
 
@@ -77,17 +68,13 @@ test.describe('Verify register', () => {
     { tag: ['@GAD-R03-04'] },
     async ({ page }) => {
       const expectedErrorText = 'This field is required';
+      const registerUserData = randomUserData();
       const registerPage = new RegisterPage(page);
 
       await registerPage.goto();
-
-      await registerPage.firstNameInput.fill(
-        faker.person.firstName().replace(/[^A-Za-z]/g, ''),
-      );
-      await registerPage.lastNameInput.fill(
-        faker.person.lastName().replace(/[^A-Za-z]/g, ''),
-      );
-      await registerPage.passwordInput.fill(faker.internet.password());
+      await registerPage.firstNameInput.fill(registerUserData.userFirstName);
+      await registerPage.lastNameInput.fill(registerUserData.userLastName);
+      await registerPage.passwordInput.fill(registerUserData.userPassword);
       await registerPage.registerButton.click();
 
       //Assert
