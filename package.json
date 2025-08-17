@@ -32,5 +32,8 @@
     "jiti": "^2.5.1",
     "prettier": "3.6.2",
     "typescript-eslint": "^8.39.1"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0"
   }
 }

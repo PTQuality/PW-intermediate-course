@@ -1,6 +1,7 @@
 import { LoginPage } from '../../src/pages/login.page';
 import { RegisterPage } from '../../src/pages/register.page';
 import { WelcomePage } from '../../src/pages/welcome.page';
+import { faker } from '@faker-js/faker';
 import { expect, test } from '@playwright/test';
 
 test.describe('Verify register', () => {
@@ -8,10 +9,10 @@ test.describe('Verify register', () => {
     'register with correct data',
     { tag: '@GAD-R03-01' },
     async ({ page }) => {
-      const firstName = 'Test';
-      const lastName = 'Testerski';
-      const userEmail = `test${new Date().getTime()}@test.com`;
-      const password = 'test1';
+      const firstName = faker.person.firstName();
+      const lastName = faker.person.lastName();
+      const userEmail = faker.internet.email();
+      const password = faker.internet.password();
       const expectedAlertPopUpText = 'User created';
 
       const registerPage = new RegisterPage(page);
