@@ -12,15 +12,10 @@ test.describe('Verify login', () => {
       //Arrange
       const loginPage = new LoginPage(page);
 
-      const loginUserData: LoginUser = {
-        userEmail: testUser1.userEmail,
-        userPassword: testUser1.userPassword,
-      };
-
       await loginPage.goto();
 
       //Act
-      await loginPage.login(loginUserData);
+      await loginPage.login(testUser1);
       const welcomePage = new WelcomePage(page);
       const title = await welcomePage.title();
 
@@ -36,12 +31,15 @@ test.describe('Verify login', () => {
       //Arrange
       const loginPage = new LoginPage(page);
 
-      const userEmail = testUser1.userEmail;
-      const password = 'incorrectPassword';
+      const loginUserData: LoginUser = {
+        userEmail: testUser1.userEmail,
+        userPassword: 'incorrectPassword',
+      };
+
       await loginPage.goto();
 
       //Act
-      await loginPage.login(userEmail, password);
+      await loginPage.login(loginUserData);
 
       //Assert
       await expect

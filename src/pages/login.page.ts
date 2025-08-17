@@ -21,22 +21,9 @@ export class LoginPage extends BasePage {
     this.loginButton = this.page.getByRole('button', { name: 'LogIn' });
     this.loginError = this.page.getByTestId('login-error');
   }
-
-  login(email: string, password: string): Promise<void>;
-  login(loginUser: LoginUser): Promise<void>;
-
-  async login(
-    emailOrLoginUser: string | LoginUser,
-    password?: string,
-  ): Promise<void> {
-    if (typeof emailOrLoginUser === 'string') {
-      await this.emailTextbox.fill(emailOrLoginUser);
-      await this.passwordTextbox.fill(password!);
-    } else {
-      await this.emailTextbox.fill(emailOrLoginUser.userEmail);
-      await this.passwordTextbox.fill(emailOrLoginUser.userPassword);
-    }
-
+  async login(loginUser: LoginUser): Promise<void> {
+    await this.emailTextbox.fill(loginUser.userEmail);
+    await this.passwordTextbox.fill(loginUser.userPassword);
     await this.loginButton.click();
   }
 }

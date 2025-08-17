@@ -10,6 +10,7 @@ export class RegisterPage extends BasePage {
   passwordInput: Locator;
   registerButton: Locator;
   alertPopUp: Locator;
+  emailValidationTextError: Locator;
 
   constructor(protected page: Page) {
     super(page);
@@ -19,6 +20,7 @@ export class RegisterPage extends BasePage {
     this.passwordInput = this.page.getByTestId('password-input');
     this.registerButton = this.page.getByTestId('register-button');
     this.alertPopUp = this.page.getByTestId('alert-popup');
+    this.emailValidationTextError = this.page.locator('#octavalidate_email');
   }
 
   async register(registerUserData: RegisterUser): Promise<void> {
