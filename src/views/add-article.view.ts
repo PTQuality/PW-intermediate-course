@@ -5,11 +5,13 @@ export class AddArticleView {
   titleInput: Locator;
   bodyText: Locator;
   saveButton: Locator;
+  alertPopUp: Locator;
 
   constructor(private page: Page) {
     this.titleInput = this.page.getByTestId('title-input');
     this.bodyText = this.page.getByTestId('body-text');
     this.saveButton = this.page.getByTestId('save');
+    this.alertPopUp = this.page.getByTestId('alert-popup');
   }
 
   async createArticle(article: AddArticleModel): Promise<void> {

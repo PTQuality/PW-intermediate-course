@@ -1,4 +1,5 @@
 import { randomUser as randomUserData } from '../src/factories/user.factory';
+import { RegisterUserModel } from '../src/models/user.model';
 import { LoginPage } from '../src/pages/login.page';
 import { RegisterPage } from '../src/pages/register.page';
 import { WelcomePage } from '../src/pages/welcome.page';
@@ -6,20 +7,27 @@ import { faker } from '@faker-js/faker/locale/en';
 import { expect, test } from '@playwright/test';
 
 test.describe('Verify register', () => {
+  let registerPage: RegisterPage;
+  let registerUserData: RegisterUserModel;
+  let loginPage: LoginPage;
+  let welcomePage: WelcomePage;
+
+  test.beforeEach(async ({ page }) => {
+    registerPage = new RegisterPage(page);
+    loginPage = new LoginPage(page);
+    welcomePage = new WelcomePage(page);
+    await registerPage.goto();
+    registerUserData = randomUserData();
+  });
   test(
     'register with correct data',
     { tag: ['@GAD-R03-01', '@GAD-R03-02', '@GAD-R03-03'] },
-    async ({ page }) => {
-      const registerUserData = randomUserData();
-
+    async ({}) => {
       registerUserData.userEmail = faker.internet.email({
         firstName: registerUserData.userFirstName,
         lastName: registerUserData.userLastName,
       });
 
-      const registerPage = new RegisterPage(page);
-
-      await registerPage.goto();
       await registerPage.register(registerUserData);
 
       const expectedAlertPopUpText = 'User created';
@@ -27,7 +35,6 @@ test.describe('Verify register', () => {
         .soft(registerPage.alertPopUp)
         .toHaveText(expectedAlertPopUpText);
 
-      const loginPage = new LoginPage(page);
       await loginPage.waitForPageLoadURL();
       const loginTitle = await loginPage.title();
       expect.soft(loginTitle).toContain('Login');
@@ -36,7 +43,6 @@ test.describe('Verify register', () => {
         userEmail: registerUserData.userEmail,
         userPassword: registerUserData.userPassword,
       });
-      const welcomePage = new WelcomePage(page);
       const welcomeTitle = await welcomePage.title();
 
       //Assert
@@ -46,13 +52,9 @@ test.describe('Verify register', () => {
   test(
     'not register with incorrect data - not valid email',
     { tag: ['@GAD-R03-04'] },
-    async ({ page }) => {
-      const registerUserData = randomUserData();
+    async ({}) => {
       registerUserData.userEmail = '#$&';
 
-      const registerPage = new RegisterPage(page);
-
-      await registerPage.goto();
       await registerPage.register(registerUserData);
 
       const expectedErrorText = 'Please provide a valid email address';
@@ -66,12 +68,9 @@ test.describe('Verify register', () => {
   test(
     'not register with incorrect data - emailNotProvided',
     { tag: ['@GAD-R03-04'] },
-    async ({ page }) => {
+    async ({}) => {
       const expectedErrorText = 'This field is required';
-      const registerUserData = randomUserData();
-      const registerPage = new RegisterPage(page);
 
-      await registerPage.goto();
       await registerPage.firstNameInput.fill(registerUserData.userFirstName);
       await registerPage.lastNameInput.fill(registerUserData.userLastName);
       await registerPage.passwordInput.fill(registerUserData.userPassword);
