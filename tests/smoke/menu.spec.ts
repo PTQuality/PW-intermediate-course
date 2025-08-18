@@ -1,3 +1,4 @@
+import { ArticlesPage } from '../../src/pages/articles.page';
 import { CommentsPage } from '../../src/pages/comments.page';
 import { HomePage } from '../../src/pages/home.page';
 import { expect, test } from '@playwright/test';
@@ -5,7 +6,7 @@ import { expect, test } from '@playwright/test';
 test.describe('Verify main menu buttons', () => {
   test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
     //Arrange
-    const articlesPage = new articlesPage(page);
+    const articlesPage = new ArticlesPage(page);
     const commentsPage = new CommentsPage(page);
 
     //Act
@@ -21,7 +22,7 @@ test.describe('Verify main menu buttons', () => {
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
-      const articlesPage = new articlesPage(page);
+      const articlesPage = new ArticlesPage(page);
       const commentsPage = new CommentsPage(page);
 
       //Act
@@ -38,7 +39,7 @@ test.describe('Verify main menu buttons', () => {
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
-      const articlesPage = new articlesPage(page);
+      const articlesPage = new ArticlesPage(page);
 
       //Act
       await articlesPage.goto();
