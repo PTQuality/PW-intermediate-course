@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Verify login', () => {
   test(
-    'login page allow user to log in GAD-R02-01',
+    'login page allow user to log in',
     { tag: '@GAD-R02-01' },
     async ({ page }) => {
       //Arrange
@@ -25,7 +25,7 @@ test.describe('Verify login', () => {
   );
 
   test(
-    'reject login with incorrect password GAD-R02-01',
+    'reject login with incorrect password',
     { tag: '@GAD-R02-01' },
     async ({ page }) => {
       //Arrange

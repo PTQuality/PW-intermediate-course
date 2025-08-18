@@ -1,4 +1,3 @@
-import { ArticlePage } from '../../src/pages/articles.page';
 import { CommentsPage } from '../../src/pages/comments.page';
 import { HomePage } from '../../src/pages/home.page';
 import { expect, test } from '@playwright/test';
@@ -6,12 +5,12 @@ import { expect, test } from '@playwright/test';
 test.describe('Verify main menu buttons', () => {
   test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
     //Arrange
-    const articlePage = new ArticlePage(page);
+    const articlesPage = new articlesPage(page);
     const commentsPage = new CommentsPage(page);
 
     //Act
-    await articlePage.goto();
-    await articlePage.mainMenu.commentsButton.click();
+    await articlesPage.goto();
+    await articlesPage.mainMenu.commentsButton.click();
 
     //Assert
     const title = await commentsPage.title();
@@ -22,7 +21,7 @@ test.describe('Verify main menu buttons', () => {
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
-      const articlePage = new ArticlePage(page);
+      const articlesPage = new articlesPage(page);
       const commentsPage = new CommentsPage(page);
 
       //Act
@@ -30,7 +29,7 @@ test.describe('Verify main menu buttons', () => {
       await commentsPage.mainMenu.articlesButton.click();
 
       //Assert
-      const title = await articlePage.title();
+      const title = await articlesPage.title();
       expect(title).toContain('Articles');
     },
   );
@@ -39,11 +38,11 @@ test.describe('Verify main menu buttons', () => {
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
-      const articlePage = new ArticlePage(page);
+      const articlesPage = new articlesPage(page);
 
       //Act
-      await articlePage.goto();
-      await articlePage.mainMenu.homePage.click();
+      await articlesPage.goto();
+      await articlesPage.mainMenu.homePage.click();
       const homePage = new HomePage(page);
       //Assert
       const title = await homePage.title();
