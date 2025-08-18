@@ -11,7 +11,7 @@ export class ArticlePage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.mainMenu = new MainMenuComponent(page);
-    this.articleTitle = this.page.getByRole('cell', { name: 'title ' });
+    this.articleTitle = this.page.getByTestId('article-title');
     this.articleBody = this.page.getByTestId('article-body');
   }
 }

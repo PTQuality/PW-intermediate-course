@@ -1,4 +1,4 @@
-import { LoginUser } from '../models/user.model';
+import { LoginUserModel } from '../models/user.model';
 import { BasePage } from './base.page';
 import { Locator, Page } from '@playwright/test';
 
@@ -21,7 +21,7 @@ export class LoginPage extends BasePage {
     this.loginButton = this.page.getByRole('button', { name: 'LogIn' });
     this.loginError = this.page.getByTestId('login-error');
   }
-  async login(loginUser: LoginUser): Promise<void> {
+  async login(loginUser: LoginUserModel): Promise<void> {
     await this.emailTextbox.fill(loginUser.userEmail);
     await this.passwordTextbox.fill(loginUser.userPassword);
     await this.loginButton.click();

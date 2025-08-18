@@ -1,3 +1,4 @@
+import { randomArticle } from '../src/factories/article.factory';
 import { ArticlePage } from '../src/pages/article.page';
 import { ArticlesPage } from '../src/pages/articles.page';
 import { LoginPage } from '../src/pages/login.page';
@@ -11,8 +12,7 @@ test.describe('Verify articles', () => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
     await loginPage.login(testUser1);
-    const newArticleTitle = 'title';
-    const newArticleBody = 'body';
+    const article = randomArticle();
 
     const articlesPage = new ArticlesPage(page);
     await articlesPage.goto();
@@ -20,13 +20,13 @@ test.describe('Verify articles', () => {
     const addArticleView = new AddArticleView(page);
 
     //Act
-    await addArticleView.titleInput.fill(newArticleTitle);
-    await addArticleView.bodyText.fill(newArticleBody);
-    await addArticleView.saveButton.click();
+    await addArticleView.createArticle(article);
 
     //Assert
     const articlePage = new ArticlePage(page);
-    await expect(articlePage.articleTitle).toHaveText(newArticleTitle);
-    await expect(articlePage.articleBody).toHaveText(newArticleBody);
+    await expect(articlePage.articleTitle).toHaveText(article.title);
+    await expect(articlePage.articleBody).toHaveText(article.body, {
+      useInnerText: true,
+    });
   });
 });
