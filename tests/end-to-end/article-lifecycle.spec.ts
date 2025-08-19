@@ -8,7 +8,7 @@ import { AddArticleView } from '../../src/views/add-article.view';
 import { expect, test } from '@playwright/test';
 
 test.describe.configure({ mode: 'serial' });
-test.describe('Create and verify article', () => {
+test.describe('Create, verify, delete article', () => {
   let loginPage: LoginPage;
   let articlesPage: ArticlesPage;
   let addArticleView: AddArticleView;
@@ -25,26 +25,27 @@ test.describe('Create and verify article', () => {
     await articlesPage.goto();
   });
 
-  test('create new article', { tag: '@GAD-R04-01' }, async ({}) => {
-    //Arrange
-    articleData = randomArticle();
+  test(
+    'User can create article with mandatory fields',
+    { tag: '@GAD-R04-01' },
+    async ({}) => {
+      //Arrange
+      articleData = randomArticle();
 
-    //Act
-    await articlesPage.addArticleButton.click();
-    await expect.soft(addArticleView.header).toBeVisible();
-    await addArticleView.createArticle(articleData);
+      //Act
+      await articlesPage.addArticleButton.click();
+      await expect.soft(addArticleView.header).toBeVisible();
+      await addArticleView.createArticle(articleData);
 
-    //Assert
-    await expect(articlePage.articleTitle).toHaveText(articleData.title);
-    await expect(articlePage.articleBody).toHaveText(articleData.body, {
-      useInnerText: true,
-    });
-  });
-  test('user can access single article', { tag: '@GAD-R04-03' }, async ({}) => {
-    //Arrange
+      //Assert
+      await expect(articlePage.articleTitle).toHaveText(articleData.title);
+      await expect(articlePage.articleBody).toHaveText(articleData.body, {
+        useInnerText: true,
+      });
+    },
+  );
+  test('User can access single article', { tag: '@GAD-R04-03' }, async ({}) => {
     //Act
-    await addArticleView.createArticle(articleData);
-    await articlesPage.mainMenu.articlesButton;
     await articlesPage.gotoArticle(articleData.title);
 
     //Assert
@@ -52,5 +53,15 @@ test.describe('Create and verify article', () => {
     await expect(articlePage.articleBody).toHaveText(articleData.body, {
       useInnerText: true,
     });
+  });
+  test('User can delete own article', { tag: '@GAD-R04-04' }, async ({}) => {
+    //Act
+    await articlesPage.gotoArticle(articleData.title);
+
+    await articlePage.deleteArticle();
+    await articlesPage.searchForArticle(articleData.title);
+    await expect(articlesPage.noResultText).toHaveText('No data');
+
+    //Assert
   });
 });
