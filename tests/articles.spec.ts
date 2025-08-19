@@ -18,24 +18,10 @@ test.describe('Verify articles', () => {
     addArticleView = new AddArticleView(page);
     await loginPage.goto();
     await loginPage.login(testUser1);
-  });
-
-  test('create new article', { tag: '@GAD-R04-01' }, async ({ page }) => {
-    //Arrange
-    const articlePage = new ArticlePage(page);
-    const articleData = randomArticle();
-
     await articlesPage.goto();
     await articlesPage.addArticleButton.click();
 
-    //Act
-    await addArticleView.createArticle(articleData);
-
-    //Assert
-    await expect(articlePage.articleTitle).toHaveText(articleData.title);
-    await expect(articlePage.articleBody).toHaveText(articleData.body, {
-      useInnerText: true,
-    });
+    await expect.soft(addArticleView.header).toBeVisible();
   });
 
   test(
@@ -44,9 +30,6 @@ test.describe('Verify articles', () => {
     async ({}) => {
       const articleData = randomArticle();
       articleData.title = ''; // Set empty title
-
-      await articlesPage.goto();
-      await articlesPage.addArticleButton.click();
 
       //Act
       await addArticleView.createArticle(articleData);
@@ -67,9 +50,6 @@ test.describe('Verify articles', () => {
       const articleData = randomArticle();
       articleData.body = ''; // Set empty body
 
-      await articlesPage.goto();
-      await articlesPage.addArticleButton.click();
-
       //Act
       await addArticleView.createArticle(articleData);
 
@@ -80,43 +60,41 @@ test.describe('Verify articles', () => {
         .toContainText(expectedErrorMessage);
     },
   );
-  test(
-    'reject article creation with title exceeding 128 characters - show error',
-    { tag: '@GAD-R04-02' },
-    async ({}) => {
-      //Arrange
-      const articleData = randomArticle(129);
+  test.describe('Verify article title length', () => {
+    test(
+      'reject article creation with title exceeding 128 characters - show error',
+      { tag: '@GAD-R04-02' },
+      async ({}) => {
+        //Arrange
+        const articleData = randomArticle(129);
 
-      await articlesPage.goto();
-      await articlesPage.addArticleButton.click();
-      //Act
-      await addArticleView.createArticle(articleData);
+        //Act
+        await addArticleView.createArticle(articleData);
 
-      //Assert
-      await expect.soft(addArticleView.alertPopUp).toBeVisible();
-      await expect
-        .soft(addArticleView.alertPopUp)
-        .toContainText(expectedErrorMessage);
-    },
-  );
-  test(
-    'article creation with exact 128 characters',
-    { tag: '@GAD-R04-02' },
-    async ({ page }) => {
-      //Arrange
-      const articleData = randomArticle(128);
+        //Assert
+        await expect.soft(addArticleView.alertPopUp).toBeVisible();
+        await expect
+          .soft(addArticleView.alertPopUp)
+          .toContainText(expectedErrorMessage);
+      },
+    );
+    test(
+      'article creation with exact 128 characters',
+      { tag: '@GAD-R04-02' },
+      async ({ page }) => {
+        //Arrange
+        const articleData = randomArticle(128);
 
-      const articlePage = new ArticlePage(page);
-      await articlesPage.goto();
-      await articlesPage.addArticleButton.click();
-      //Act
-      await addArticleView.createArticle(articleData);
+        const articlePage = new ArticlePage(page);
+        //Act
+        await addArticleView.createArticle(articleData);
 
-      //Assert
-      await expect(articlePage.articleTitle).toHaveText(articleData.title);
-      await expect(articlePage.articleBody).toHaveText(articleData.body, {
-        useInnerText: true,
-      });
-    },
-  );
+        //Assert
+        await expect(articlePage.articleTitle).toHaveText(articleData.title);
+        await expect(articlePage.articleBody).toHaveText(articleData.body, {
+          useInnerText: true,
+        });
+      },
+    );
+  });
 });

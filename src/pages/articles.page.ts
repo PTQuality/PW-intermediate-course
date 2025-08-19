@@ -16,4 +16,7 @@ export class ArticlesPage extends BasePage {
       name: 'Add Article',
     });
   }
+  async gotoArticle(title: string): Promise<void> {
+    await this.page.getByText(title).click();
+  }
 }
