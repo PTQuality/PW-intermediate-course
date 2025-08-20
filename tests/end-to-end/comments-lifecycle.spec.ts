@@ -1,4 +1,5 @@
 import { prepareRandomArticle } from '../../src/factories/article.factory';
+import { prepareRandomComment } from '../../src/factories/comment.factory copy';
 import { AddArticleModel } from '../../src/models/article.model';
 import { ArticlePage } from '../../src/pages/article.page';
 import { ArticlesPage } from '../../src/pages/articles.page';
@@ -33,7 +34,7 @@ test.describe('Create, verify, delete article', () => {
   test('create new comment', { tag: '@GAD-R05-06' }, async ({ page }) => {
     //Arrange
     const expectedAddCommentHeader = 'Add New Comment';
-    const commentText = 'sometext';
+    const commentText = prepareRandomComment();
     const addCommentView = new AddCommentView(page);
     const commentPage = new CommentPage(page);
 
@@ -42,19 +43,19 @@ test.describe('Create, verify, delete article', () => {
     await expect(addCommentView.addNewHeader).toHaveText(
       expectedAddCommentHeader,
     );
-    await addCommentView.addComment(commentText);
+    await addCommentView.addComment(commentText.body);
 
     //Assert
     await expect.soft(articlePage.alertPopup).toHaveText('Comment was created');
 
     //Verify comment
     //Act
-    const articleComment = articlePage.getArticleComment(commentText);
+    const articleComment = articlePage.getArticleComment(commentText.body);
 
-    await expect(articleComment.body).toHaveText(commentText);
+    await expect(articleComment.body).toHaveText(commentText.body);
 
     await articleComment.link.click();
     //Assert
-    await expect(commentPage.commentBody).toHaveText(commentText);
+    await expect(commentPage.commentBody).toHaveText(commentText.body);
   });
 });
