@@ -6,7 +6,7 @@ export class ArticlesPage extends BasePage {
   url = '/articles.html';
   mainMenu: MainMenuComponent;
 
-  addArticleButton: Locator;
+  addArticleButtonLogged: Locator;
   searchInput: Locator;
   searchGoButton: Locator;
   noResultText: Locator;
@@ -15,7 +15,7 @@ export class ArticlesPage extends BasePage {
     super(page);
     this.mainMenu = new MainMenuComponent(page);
 
-    this.addArticleButton = this.page.getByRole('button', {
+    this.addArticleButtonLogged = this.page.getByRole('button', {
       name: 'Add Article',
     });
     this.searchInput = this.page.getByTestId('search-input');

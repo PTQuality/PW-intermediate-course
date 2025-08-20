@@ -19,7 +19,7 @@ test.describe('Verify articles', () => {
     await loginPage.goto();
     await loginPage.login(testUser1);
     await articlesPage.goto();
-    await articlesPage.addArticleButton.click();
+    await articlesPage.addArticleButtonLogged.click();
 
     await expect.soft(addArticleView.addNewHeader).toBeVisible();
   });

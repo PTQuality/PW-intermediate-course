@@ -33,7 +33,7 @@ test.describe('Create, verify, delete article', () => {
       articleData = prepareRandomArticle();
 
       //Act
-      await articlesPage.addArticleButton.click();
+      await articlesPage.addArticleButtonLogged.click();
       await expect.soft(addArticleView.addNewHeader).toBeVisible();
       await addArticleView.createArticle(articleData);
 

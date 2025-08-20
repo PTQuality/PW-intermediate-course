@@ -7,11 +7,15 @@ export class CommentPage extends BasePage {
   mainMenu: MainMenuComponent;
   commentBody: Locator;
   editButton: Locator;
+  returnLink: Locator;
+  alertPopup: Locator;
 
   constructor(protected page: Page) {
     super(page);
     this.mainMenu = new MainMenuComponent(page);
     this.commentBody = this.page.getByTestId('comment-body');
     this.editButton = this.page.getByTestId('edit');
+    this.returnLink = this.page.getByTestId('return');
+    this.alertPopup = this.page.getByTestId('alert-popup');
   }
 }
