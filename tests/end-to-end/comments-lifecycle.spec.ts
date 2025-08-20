@@ -1,6 +1,7 @@
 import { prepareRandomArticle } from '../../src/factories/article.factory';
 import { prepareRandomComment } from '../../src/factories/comment.factory copy';
 import { AddArticleModel } from '../../src/models/article.model';
+import { AddCommentModel } from '../../src/models/comment.model';
 import { ArticlePage } from '../../src/pages/article.page';
 import { ArticlesPage } from '../../src/pages/articles.page';
 import { CommentPage } from '../../src/pages/comment.page';
@@ -11,18 +12,27 @@ import { AddCommentView } from '../../src/views/add-comment.view';
 import { EditCommentView } from '../../src/views/edit-comment.view';
 import { expect, test } from '@playwright/test';
 
-test.describe('Create, verify, delete article', () => {
+test.describe('Comments lifecycle', () => {
   let loginPage: LoginPage;
   let articlesPage: ArticlesPage;
   let addArticleView: AddArticleView;
   let articleData: AddArticleModel;
   let articlePage: ArticlePage;
+  let addCommentView: AddCommentView;
+  let commentPage: CommentPage;
+  let editCommentView: EditCommentView;
+  let commentData: AddCommentModel;
+  let editCommentData: AddCommentModel;
 
   test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);
     articlesPage = new ArticlesPage(page);
     addArticleView = new AddArticleView(page);
     articlePage = new ArticlePage(page);
+    addCommentView = new AddCommentView(page);
+    commentPage = new CommentPage(page);
+    editCommentView = new EditCommentView(page);
+
     await loginPage.goto();
     await loginPage.login(testUser1);
     await articlesPage.goto();
@@ -32,51 +42,95 @@ test.describe('Create, verify, delete article', () => {
     await addArticleView.createArticle(articleData);
   });
 
-  test('create new comment', { tag: '@GAD-R05-06' }, async ({ page }) => {
-    //Arrange
-    const expectedAddCommentHeader = 'Add New Comment';
-    const expectedCommentCreated = 'Comment was created';
-    const expectedCommentUpdatedPopup = 'Comment was updated';
-    const addCommentData = prepareRandomComment();
-    const addCommentView = new AddCommentView(page);
-    const commentPage = new CommentPage(page);
-    const editCommentView = new EditCommentView(page);
+  test(
+    'Complete comments lifecycle',
+    { tag: ['@GAD-R05-01', '@GAD-R05-02', '@GAD-R05-03'] },
+    async ({}) => {
+      await test.step('Create new comment', async () => {
+        //Arrange
+        const expectedAddCommentHeader = 'Add New Comment';
+        const expectedCommentCreated = 'Comment was created';
+        commentData = prepareRandomComment();
 
-    //Act
-    articlePage.addCommentButton.click();
-    await expect(addCommentView.addNewHeader).toHaveText(
-      expectedAddCommentHeader,
-    );
-    await addCommentView.addComment(addCommentData);
+        //Act
+        await articlePage.addCommentButton.click();
+        await expect
+          .soft(addCommentView.addNewHeader)
+          .toHaveText(expectedAddCommentHeader);
+        await addCommentView.addComment(commentData);
 
-    //Assert
-    await expect
-      .soft(articlePage.alertPopup)
-      .toHaveText(expectedCommentCreated);
+        //Assert
+        await expect(articlePage.alertPopup).toHaveText(expectedCommentCreated);
+      });
 
-    //Verify comment
-    //Act
-    const articleComment = articlePage.getArticleComment(addCommentData.body);
+      await test.step('Verify comment appears on article', async () => {
+        //Arrange
+        // Using commentData from previous step
 
-    await expect(articleComment.body).toHaveText(addCommentData.body);
+        //Act
+        const articleComment = articlePage.getArticleComment(commentData.body);
 
-    await articleComment.link.click();
-    //Assert
-    await expect(commentPage.commentBody).toHaveText(addCommentData.body);
+        //Assert
+        await expect(articleComment.body).toHaveText(commentData.body);
+      });
 
-    //Edit
-    const editCommentData = prepareRandomComment();
-    await commentPage.editButton.click();
-    await editCommentView.updateComment(editCommentData);
-    await expect(commentPage.commentBody).toHaveText(editCommentData.body);
-    await expect(articlePage.alertPopup).toHaveText(
-      expectedCommentUpdatedPopup,
-    );
+      await test.step('Access and edit comment', async () => {
+        //Arrange
+        const expectedCommentUpdatedPopup = 'Comment was updated';
+        editCommentData = prepareRandomComment();
 
-    await editCommentView.returnButton.click();
-    const updatedArticleComment = articlePage.getArticleComment(
-      editCommentData.body,
-    );
-    await expect(updatedArticleComment.body).toHaveText(editCommentData.body);
-  });
+        //Act
+        const articleComment = articlePage.getArticleComment(commentData.body);
+        await articleComment.link.click();
+
+        await expect.soft(commentPage.commentBody).toHaveText(commentData.body);
+
+        await commentPage.editButton.click();
+        await editCommentView.updateComment(editCommentData);
+
+        //Assert
+        await expect(commentPage.commentBody).toHaveText(editCommentData.body);
+        await expect(articlePage.alertPopup).toHaveText(
+          expectedCommentUpdatedPopup,
+        );
+      });
+
+      await test.step('Verify updated comment on article', async () => {
+        //Arrange
+        // Using editCommentData from previous step
+
+        //Act
+        await editCommentView.returnButton.click();
+        const updatedArticleComment = articlePage.getArticleComment(
+          editCommentData.body,
+        );
+
+        //Assert
+        await expect(updatedArticleComment.body).toHaveText(
+          editCommentData.body,
+        );
+      });
+      await test.step('create and verify second comment', async () => {
+        //Arrange
+        const secondCommentData = prepareRandomComment();
+
+        //Act
+        await articlePage.addCommentButton.click();
+
+        await addCommentView.addComment(secondCommentData);
+
+        //Assert
+        const articleComment = articlePage.getArticleComment(
+          secondCommentData.body,
+        );
+
+        //Assert
+        await expect(articleComment.body).toHaveText(secondCommentData.body);
+        await articleComment.link.click();
+        await expect(commentPage.commentBody).toHaveText(
+          secondCommentData.body,
+        );
+      });
+    },
+  );
 });
