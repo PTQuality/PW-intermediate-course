@@ -36,14 +36,14 @@ test.describe('Verify register', () => {
         .toHaveText(expectedAlertPopUpText);
 
       await loginPage.waitForPageLoadURL();
-      const loginTitle = await loginPage.title();
+      const loginTitle = await loginPage.getTitle();
       expect.soft(loginTitle).toContain('Login');
 
       await loginPage.login({
         userEmail: registerUserData.userEmail,
         userPassword: registerUserData.userPassword,
       });
-      const welcomeTitle = await welcomePage.title();
+      const welcomeTitle = await welcomePage.getTitle();
 
       //Assert
       expect.soft(welcomeTitle).toContain('Welcome');

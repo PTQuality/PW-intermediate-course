@@ -9,7 +9,7 @@ export class BasePage {
     await this.page.waitForLoadState('domcontentloaded');
   }
 
-  async title(): Promise<string> {
+  async getTitle(): Promise<string> {
     await this.page.waitForFunction(() => document.title !== '');
     return this.page.title();
   }
