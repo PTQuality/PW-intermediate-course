@@ -6,14 +6,14 @@ export class AddArticleView {
   bodyText: Locator;
   saveButton: Locator;
   alertPopUp: Locator;
-  header: Locator;
+  addNewHeader: Locator;
 
   constructor(private page: Page) {
     this.titleInput = this.page.getByTestId('title-input');
     this.bodyText = this.page.getByTestId('body-text');
     this.saveButton = this.page.getByTestId('save');
     this.alertPopUp = this.page.getByTestId('alert-popup');
-    this.header = this.page.locator('body > header');
+    this.addNewHeader = this.page.locator('body > header');
   }
 
   async createArticle(article: AddArticleModel): Promise<void> {
