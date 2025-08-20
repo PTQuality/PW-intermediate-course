@@ -1,6 +1,2 @@
-import dotenv from 'dotenv';
-
-async function globalSetup(): Promise<void> {
-  dotenv.config();
-}
+async function globalSetup(): Promise<void> {}
 export default globalSetup;
