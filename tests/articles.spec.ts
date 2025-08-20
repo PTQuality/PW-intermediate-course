@@ -1,4 +1,4 @@
-import { randomArticle } from '../src/factories/article.factory';
+import { prepareRandomArticle } from '../src/factories/article.factory';
 import { ArticlePage } from '../src/pages/article.page';
 import { ArticlesPage } from '../src/pages/articles.page';
 import { LoginPage } from '../src/pages/login.page';
@@ -28,7 +28,7 @@ test.describe('Verify articles', () => {
     'create article with empty title should show error',
     { tag: '@GAD-R04-01' },
     async ({}) => {
-      const articleData = randomArticle();
+      const articleData = prepareRandomArticle();
       articleData.title = ''; // Set empty title
 
       //Act
@@ -47,7 +47,7 @@ test.describe('Verify articles', () => {
     { tag: '@GAD-R04-01' },
     async ({}) => {
       //Arrange
-      const articleData = randomArticle();
+      const articleData = prepareRandomArticle();
       articleData.body = ''; // Set empty body
 
       //Act
@@ -66,7 +66,7 @@ test.describe('Verify articles', () => {
       { tag: '@GAD-R04-02' },
       async ({}) => {
         //Arrange
-        const articleData = randomArticle(129);
+        const articleData = prepareRandomArticle(129);
 
         //Act
         await addArticleView.createArticle(articleData);
@@ -83,7 +83,7 @@ test.describe('Verify articles', () => {
       { tag: '@GAD-R04-02' },
       async ({ page }) => {
         //Arrange
-        const articleData = randomArticle(128);
+        const articleData = prepareRandomArticle(128);
 
         const articlePage = new ArticlePage(page);
         //Act

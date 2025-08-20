@@ -1,4 +1,4 @@
-import { randomArticle } from '../../src/factories/article.factory';
+import { prepareRandomArticle } from '../../src/factories/article.factory';
 import { AddArticleModel } from '../../src/models/article.model';
 import { ArticlePage } from '../../src/pages/article.page';
 import { ArticlesPage } from '../../src/pages/articles.page';
@@ -30,7 +30,7 @@ test.describe('Create, verify, delete article', () => {
     { tag: '@GAD-R04-01' },
     async ({}) => {
       //Arrange
-      articleData = randomArticle();
+      articleData = prepareRandomArticle();
 
       //Act
       await articlesPage.addArticleButton.click();

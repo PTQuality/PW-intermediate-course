@@ -1,4 +1,4 @@
-import { randomUser as randomUserData } from '../src/factories/user.factory';
+import { prepareRandomUser as randomUserData } from '../src/factories/user.factory';
 import { RegisterUserModel } from '../src/models/user.model';
 import { LoginPage } from '../src/pages/login.page';
 import { RegisterPage } from '../src/pages/register.page';
