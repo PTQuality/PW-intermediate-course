@@ -2,6 +2,10 @@ import { MainMenuComponent } from '../components/main-menu.component';
 import { BasePage } from './base.page';
 import { Locator, Page } from '@playwright/test';
 
+interface ArticleComment {
+  body: Locator;
+  link: Locator;
+}
 export class ArticlePage extends BasePage {
   url = '/article.html';
   mainMenu: MainMenuComponent;
@@ -11,7 +15,6 @@ export class ArticlePage extends BasePage {
   noResultData: Locator;
   addCommentButton: Locator;
   alertPopup: Locator;
-  commentText: Locator;
   seeMoreLink: Locator;
 
   constructor(page: Page) {
@@ -23,7 +26,6 @@ export class ArticlePage extends BasePage {
     this.noResultData = this.page.getByTestId('no-results');
     this.addCommentButton = this.page.locator('#add-new');
     this.alertPopup = this.page.getByTestId('alert-popup');
-    this.commentText = this.page.getByText('some comment');
     this.seeMoreLink = this.page.getByRole('link', { name: 'See More...' });
   }
 
@@ -32,5 +34,15 @@ export class ArticlePage extends BasePage {
       await dialog.accept();
     });
     await this.deleteArticleIcon.click();
+  }
+  getArticleComment(body: string): ArticleComment {
+    const commentContainer = this.page
+      .locator('.comment-container')
+      .filter({ hasText: body });
+
+    return {
+      body: commentContainer.locator(':text("comment:") +span'),
+      link: commentContainer.locator("[id^='gotoComment']"),
+    };
   }
 }

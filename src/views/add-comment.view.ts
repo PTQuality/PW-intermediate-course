@@ -16,8 +16,5 @@ export class AddCommentView {
   async addComment(textToAdd: string): Promise<void> {
     await this.bodyInput.fill(textToAdd);
     await this.saveButton.click();
-    // await this.alertPopup.click();
-    // await this.commentText.click();
-    // await this.seeMoreLink.click();
   }
 }
