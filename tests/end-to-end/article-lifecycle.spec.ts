@@ -45,6 +45,9 @@ test.describe('Create, verify, delete article', () => {
     },
   );
   test('User can access single article', { tag: '@GAD-R04-03' }, async ({}) => {
+    //Arrange
+    // Using articleData from previous test
+
     //Act
     await articlesPage.gotoArticle(articleData.title);
 
@@ -55,10 +58,11 @@ test.describe('Create, verify, delete article', () => {
     });
   });
   test('User can delete own article', { tag: '@GAD-R04-04' }, async ({}) => {
+    //Arrange
     const expectedNoResultText = 'No data';
+
     //Act
     await articlesPage.gotoArticle(articleData.title);
-
     await articlePage.deleteArticle();
     await articlesPage.searchForArticle(articleData.title);
 

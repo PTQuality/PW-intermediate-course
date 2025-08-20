@@ -41,13 +41,13 @@ test.describe('Verify main menu buttons', () => {
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
-      const articlesPage = new ArticlesPage(page);
       const expectHomepageTitle = 'GAD';
+      const articlesPage = new ArticlesPage(page);
+      const homePage = new HomePage(page);
 
       //Act
       await articlesPage.goto();
       await articlesPage.mainMenu.homePage.click();
-      const homePage = new HomePage(page);
       //Assert
       const title = await homePage.getTitle();
       expect(title).toContain(expectHomepageTitle);

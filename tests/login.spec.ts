@@ -9,18 +9,17 @@ test.describe('Verify login', () => {
     'login page allow user to log in',
     { tag: '@GAD-R02-01' },
     async ({ page }) => {
-      const expectedWelcomeTitle = 'Welcome';
       //Arrange
+      const expectedWelcomeTitle = 'Welcome';
       const loginPage = new LoginPage(page);
-
+      const welcomePage = new WelcomePage(page);
       await loginPage.goto();
 
       //Act
       await loginPage.login(testUser1);
-      const welcomePage = new WelcomePage(page);
-      const title = await welcomePage.getTitle();
 
       //Assert
+      const title = await welcomePage.getTitle();
       expect(title).toContain(expectedWelcomeTitle);
     },
   );
@@ -32,12 +31,10 @@ test.describe('Verify login', () => {
       //Arrange
       const expectedLoginTitle = 'Login';
       const loginPage = new LoginPage(page);
-
       const loginUserData: LoginUserModel = {
         userEmail: testUser1.userEmail,
         userPassword: 'incorrectPassword',
       };
-
       await loginPage.goto();
 
       //Act

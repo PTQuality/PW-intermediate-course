@@ -7,8 +7,8 @@ test.describe('Verify service main pages', () => {
   test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
     //Arrange
     const expectHomepageTitle = 'GAD';
-    //Act
     const homePage = new HomePage(page);
+    //Act
     await homePage.goto();
 
     // Assert
@@ -40,7 +40,13 @@ test.describe('Verify service main pages', () => {
     expect(title).toContain(expectCommentTitle);
   });
   test('home page title simple', async ({ page }) => {
+    //Arrange
+    // No specific setup needed
+
+    //Act
     await page.goto('');
+
+    //Assert
     await expect(page).toHaveTitle(/GAD/);
   });
 });

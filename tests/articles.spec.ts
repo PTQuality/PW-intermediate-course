@@ -28,6 +28,7 @@ test.describe('Verify articles', () => {
     'create article with empty title should show error',
     { tag: '@GAD-R04-01' },
     async ({}) => {
+      //Arrange
       const articleData = prepareRandomArticle();
       articleData.title = ''; // Set empty title
 
@@ -83,9 +84,9 @@ test.describe('Verify articles', () => {
       { tag: '@GAD-R04-02' },
       async ({ page }) => {
         //Arrange
+        const articlePage = new ArticlePage(page);
         const articleData = prepareRandomArticle(128);
 
-        const articlePage = new ArticlePage(page);
         //Act
         await addArticleView.createArticle(articleData);
 
