@@ -9,6 +9,7 @@ test.describe('Verify login', () => {
     'login page allow user to log in',
     { tag: '@GAD-R02-01' },
     async ({ page }) => {
+      const expectedWelcomeTitle = 'Welcome';
       //Arrange
       const loginPage = new LoginPage(page);
 
@@ -20,7 +21,7 @@ test.describe('Verify login', () => {
       const title = await welcomePage.getTitle();
 
       //Assert
-      expect(title).toContain('Welcome');
+      expect(title).toContain(expectedWelcomeTitle);
     },
   );
 
@@ -29,6 +30,7 @@ test.describe('Verify login', () => {
     { tag: '@GAD-R02-01' },
     async ({ page }) => {
       //Arrange
+      const expectedLoginTitle = 'Login';
       const loginPage = new LoginPage(page);
 
       const loginUserData: LoginUserModel = {
@@ -46,7 +48,7 @@ test.describe('Verify login', () => {
         .soft(loginPage.loginError)
         .toHaveText('Invalid username or password');
       const title = await loginPage.getTitle();
-      expect.soft(title).toContain('Login');
+      expect.soft(title).toContain(expectedLoginTitle);
     },
   );
 });

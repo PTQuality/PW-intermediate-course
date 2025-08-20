@@ -23,6 +23,10 @@ test.describe('Verify register', () => {
     'register with correct data',
     { tag: ['@GAD-R03-01', '@GAD-R03-02', '@GAD-R03-03'] },
     async ({}) => {
+      const expectedAlertPopUpText = 'User created';
+      const expectedLoginTitle = 'Login';
+      const expectedWelcomeTitle = 'Welcome';
+
       registerUserData.userEmail = faker.internet.email({
         firstName: registerUserData.userFirstName,
         lastName: registerUserData.userLastName,
@@ -30,14 +34,13 @@ test.describe('Verify register', () => {
 
       await registerPage.register(registerUserData);
 
-      const expectedAlertPopUpText = 'User created';
       await expect
         .soft(registerPage.alertPopUp)
         .toHaveText(expectedAlertPopUpText);
 
       await loginPage.waitForPageLoadURL();
       const loginTitle = await loginPage.getTitle();
-      expect.soft(loginTitle).toContain('Login');
+      expect.soft(loginTitle).toContain(expectedLoginTitle);
 
       await loginPage.login({
         userEmail: registerUserData.userEmail,
@@ -46,7 +49,7 @@ test.describe('Verify register', () => {
       const welcomeTitle = await welcomePage.getTitle();
 
       //Assert
-      expect.soft(welcomeTitle).toContain('Welcome');
+      expect.soft(welcomeTitle).toContain(expectedWelcomeTitle);
     },
   );
   test(

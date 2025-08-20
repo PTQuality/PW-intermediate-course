@@ -55,13 +55,14 @@ test.describe('Create, verify, delete article', () => {
     });
   });
   test('User can delete own article', { tag: '@GAD-R04-04' }, async ({}) => {
+    const expectedNoResultText = 'No data';
     //Act
     await articlesPage.gotoArticle(articleData.title);
 
     await articlePage.deleteArticle();
     await articlesPage.searchForArticle(articleData.title);
-    await expect(articlesPage.noResultText).toHaveText('No data');
 
     //Assert
+    await expect(articlesPage.noResultText).toHaveText(expectedNoResultText);
   });
 });

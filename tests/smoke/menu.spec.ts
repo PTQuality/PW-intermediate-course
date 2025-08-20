@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 test.describe('Verify main menu buttons', () => {
   test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
     //Arrange
+    const expectCommentsTitle = 'Comments';
     const articlesPage = new ArticlesPage(page);
     const commentsPage = new CommentsPage(page);
 
@@ -15,13 +16,14 @@ test.describe('Verify main menu buttons', () => {
 
     //Assert
     const title = await commentsPage.getTitle();
-    expect(title).toContain('Comments');
+    expect(title).toContain(expectCommentsTitle);
   });
   test(
     'articles button navigates to articles page',
     { tag: '@GAD-R01-03' },
     async ({ page }) => {
       //Arrange
+      const expectArticlesTitle = 'Articles';
       const articlesPage = new ArticlesPage(page);
       const commentsPage = new CommentsPage(page);
 
@@ -31,7 +33,7 @@ test.describe('Verify main menu buttons', () => {
 
       //Assert
       const title = await articlesPage.getTitle();
-      expect(title).toContain('Articles');
+      expect(title).toContain(expectArticlesTitle);
     },
   );
   test(
@@ -40,6 +42,7 @@ test.describe('Verify main menu buttons', () => {
     async ({ page }) => {
       //Arrange
       const articlesPage = new ArticlesPage(page);
+      const expectHomepageTitle = 'GAD';
 
       //Act
       await articlesPage.goto();
@@ -47,7 +50,7 @@ test.describe('Verify main menu buttons', () => {
       const homePage = new HomePage(page);
       //Assert
       const title = await homePage.getTitle();
-      expect(title).toContain('GAD');
+      expect(title).toContain(expectHomepageTitle);
     },
   );
 });
