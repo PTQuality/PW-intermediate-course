@@ -8,6 +8,7 @@ import { LoginPage } from '../../src/pages/login.page';
 import { testUser1 } from '../../src/test-data/user.data';
 import { AddArticleView } from '../../src/views/add-article.view';
 import { AddCommentView } from '../../src/views/add-comment.view';
+import { EditCommentView } from '../../src/views/edit-comment.view';
 import { expect, test } from '@playwright/test';
 
 test.describe('Create, verify, delete article', () => {
@@ -34,28 +35,48 @@ test.describe('Create, verify, delete article', () => {
   test('create new comment', { tag: '@GAD-R05-06' }, async ({ page }) => {
     //Arrange
     const expectedAddCommentHeader = 'Add New Comment';
-    const commentText = prepareRandomComment();
+    const expectedCommentCreated = 'Comment was created';
+    const expectedCommentUpdatedPopup = 'Comment was updated';
+    const addCommentData = prepareRandomComment();
     const addCommentView = new AddCommentView(page);
     const commentPage = new CommentPage(page);
+    const editCommentView = new EditCommentView(page);
 
     //Act
     articlePage.addCommentButton.click();
     await expect(addCommentView.addNewHeader).toHaveText(
       expectedAddCommentHeader,
     );
-    await addCommentView.addComment(commentText.body);
+    await addCommentView.addComment(addCommentData);
 
     //Assert
-    await expect.soft(articlePage.alertPopup).toHaveText('Comment was created');
+    await expect
+      .soft(articlePage.alertPopup)
+      .toHaveText(expectedCommentCreated);
 
     //Verify comment
     //Act
-    const articleComment = articlePage.getArticleComment(commentText.body);
+    const articleComment = articlePage.getArticleComment(addCommentData.body);
 
-    await expect(articleComment.body).toHaveText(commentText.body);
+    await expect(articleComment.body).toHaveText(addCommentData.body);
 
     await articleComment.link.click();
     //Assert
-    await expect(commentPage.commentBody).toHaveText(commentText.body);
+    await expect(commentPage.commentBody).toHaveText(addCommentData.body);
+
+    //Edit
+    const editCommentData = prepareRandomComment();
+    await commentPage.editButton.click();
+    await editCommentView.updateComment(editCommentData);
+    await expect(commentPage.commentBody).toHaveText(editCommentData.body);
+    await expect(articlePage.alertPopup).toHaveText(
+      expectedCommentUpdatedPopup,
+    );
+
+    await editCommentView.returnButton.click();
+    const updatedArticleComment = articlePage.getArticleComment(
+      editCommentData.body,
+    );
+    await expect(updatedArticleComment.body).toHaveText(editCommentData.body);
   });
 });

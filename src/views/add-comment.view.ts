@@ -1,3 +1,4 @@
+import { AddCommentModel } from '../models/comment.model';
 import { Locator, Page } from '@playwright/test';
 
 export class AddCommentView {
@@ -13,8 +14,8 @@ export class AddCommentView {
     this.saveButton = this.page.getByRole('button', { name: 'Save' });
   }
 
-  async addComment(textToAdd: string): Promise<void> {
-    await this.bodyInput.fill(textToAdd);
+  async addComment(commentData: AddCommentModel): Promise<void> {
+    await this.bodyInput.fill(commentData.body);
     await this.saveButton.click();
   }
 }
