@@ -26,7 +26,7 @@ test.describe('Create, verify, delete article', () => {
   });
 
   test(
-    'User can create article with mandatory fields',
+    'User can create article with mandatory fields @logged',
     { tag: '@GAD-R04-01' },
     async ({}) => {
       //Arrange
