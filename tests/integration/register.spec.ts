@@ -2,7 +2,6 @@ import { prepareRandomUser } from '@_src/factories/user.factory';
 import { RegisterUserModel } from '@_src/models/user.model';
 import { LoginPage } from '@_src/pages/login.page';
 import { RegisterPage } from '@_src/pages/register.page';
-import { WelcomePage } from '@_src/pages/welcome.page';
 import { faker } from '@faker-js/faker/locale/en';
 import { expect, test } from '@playwright/test';
 
@@ -10,12 +9,10 @@ test.describe('Verify register', () => {
   let registerPage: RegisterPage;
   let registerUserData: RegisterUserModel;
   let loginPage: LoginPage;
-  let welcomePage: WelcomePage;
 
   test.beforeEach(async ({ page }) => {
     registerPage = new RegisterPage(page);
     loginPage = new LoginPage(page);
-    welcomePage = new WelcomePage(page);
     await registerPage.goto();
     registerUserData = prepareRandomUser();
   });
@@ -45,7 +42,7 @@ test.describe('Verify register', () => {
       const loginTitle = await loginPage.getTitle();
       expect.soft(loginTitle).toContain(expectedLoginTitle);
 
-      await loginPage.login({
+      const welcomePage = await loginPage.login({
         userEmail: registerUserData.userEmail,
         userPassword: registerUserData.userPassword,
       });
