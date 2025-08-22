@@ -10,21 +10,20 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Create, verify and delete comment @logged', () => {
   let articlesPage: ArticlesPage;
-  let addArticleView: AddArticleView;
   let articleData: AddArticleModel;
   let articlePage: ArticlePage;
   let editCommentView: EditCommentView;
+  let addArticleView: AddArticleView;
 
   test.beforeEach(async ({ page }) => {
     articlesPage = new ArticlesPage(page);
-    addArticleView = new AddArticleView(page);
     articlePage = new ArticlePage(page);
     editCommentView = new EditCommentView(page);
 
     articleData = prepareRandomArticle();
 
     await articlesPage.goto();
-    await articlesPage.addArticleButtonLogged.click();
+    addArticleView = await articlesPage.clickAddArticleButtonLogged();
     await addArticleView.createArticle(articleData);
   });
 
@@ -100,6 +99,7 @@ test.describe('Create, verify and delete comment @logged', () => {
       const newCommentData = prepareRandomComment();
 
       // Act
+      await expect(articlePage.articleTitle).toBeVisible();
       const addCommentView = await articlePage.clickAddCommentButton();
       await addCommentView.createComment(newCommentData);
 

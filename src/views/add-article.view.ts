@@ -16,9 +16,11 @@ export class AddArticleView {
     this.addNewHeader = this.page.locator('body > header');
   }
 
-  async createArticle(article: AddArticleModel): Promise<void> {
+  async createArticle(article: AddArticleModel): Promise<AddArticleView> {
     await this.titleInput.fill(article.title);
     await this.bodyText.fill(article.body);
     await this.saveButton.click();
+
+    return new AddArticleView(this.page);
   }
 }

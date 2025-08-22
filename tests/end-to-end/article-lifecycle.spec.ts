@@ -2,19 +2,16 @@ import { prepareRandomArticle } from '@_src/factories/article.factory';
 import { AddArticleModel } from '@_src/models/article.model';
 import { ArticlePage } from '@_src/pages/article.page';
 import { ArticlesPage } from '@_src/pages/articles.page';
-import { AddArticleView } from '@_src/views/add-article.view';
 import { expect, test } from '@playwright/test';
 
 test.describe.configure({ mode: 'serial' });
 test.describe('Create, verify, delete article @logged', () => {
   let articlesPage: ArticlesPage;
-  let addArticleView: AddArticleView;
   let articleData: AddArticleModel;
   let articlePage: ArticlePage;
 
   test.beforeEach(async ({ page }) => {
     articlesPage = new ArticlesPage(page);
-    addArticleView = new AddArticleView(page);
     articlePage = new ArticlePage(page);
 
     await articlesPage.goto();
@@ -28,7 +25,7 @@ test.describe('Create, verify, delete article @logged', () => {
       articleData = prepareRandomArticle();
 
       //Act
-      await articlesPage.addArticleButtonLogged.click();
+      const addArticleView = await articlesPage.clickAddArticleButtonLogged();
       await expect.soft(addArticleView.addNewHeader).toBeVisible();
       await addArticleView.createArticle(articleData);
 
@@ -44,7 +41,7 @@ test.describe('Create, verify, delete article @logged', () => {
     // Using articleData from previous test
 
     //Act
-    await articlesPage.gotoArticle(articleData.title);
+    const articlePage = await articlesPage.gotoArticle(articleData.title);
 
     //Assert
     await expect(articlePage.articleTitle).toHaveText(articleData.title);
@@ -57,9 +54,10 @@ test.describe('Create, verify, delete article @logged', () => {
     const expectedNoResultText = 'No data';
 
     //Act
+    const articlePage = await articlesPage.gotoArticle(articleData.title);
     await articlesPage.gotoArticle(articleData.title);
     await articlePage.deleteArticle();
-    await articlesPage.searchForArticle(articleData.title);
+    articlesPage = await articlesPage.searchForArticle(articleData.title);
 
     //Assert
     await expect(articlesPage.noResultText).toHaveText(expectedNoResultText);
