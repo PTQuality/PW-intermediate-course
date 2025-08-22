@@ -18,7 +18,6 @@ export class ArticlePage extends BasePage {
   noResultData: Locator;
   addCommentButton: Locator;
   alertPopup: Locator;
-  seeMoreLink: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -29,7 +28,6 @@ export class ArticlePage extends BasePage {
     this.noResultData = this.page.getByTestId('no-results');
     this.addCommentButton = this.page.locator('#add-new');
     this.alertPopup = this.page.getByTestId('alert-popup');
-    this.seeMoreLink = this.page.getByRole('link', { name: 'See More...' });
   }
   async clickAddCommentButton(): Promise<AddCommentView> {
     this.page.locator('#add-new').click();
