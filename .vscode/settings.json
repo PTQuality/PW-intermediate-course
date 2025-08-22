@@ -10,5 +10,6 @@
     "lastname",
     "Przemek",
     "trivago"
-  ]
+  ],
+  "typescript.preferences.importModuleSpecifier": "non-relative"
 }
