@@ -1,6 +1,5 @@
 import { prepareRandomUser } from '@_src/factories/user.factory';
 import { RegisterUserModel } from '@_src/models/user.model';
-import { LoginPage } from '@_src/pages/login.page';
 import { RegisterPage } from '@_src/pages/register.page';
 import { faker } from '@faker-js/faker/locale/en';
 import { expect, test } from '@playwright/test';
@@ -8,11 +7,9 @@ import { expect, test } from '@playwright/test';
 test.describe('Verify register', () => {
   let registerPage: RegisterPage;
   let registerUserData: RegisterUserModel;
-  let loginPage: LoginPage;
 
   test.beforeEach(async ({ page }) => {
     registerPage = new RegisterPage(page);
-    loginPage = new LoginPage(page);
     await registerPage.goto();
     registerUserData = prepareRandomUser();
   });
@@ -31,7 +28,7 @@ test.describe('Verify register', () => {
       });
 
       //Act
-      await registerPage.register(registerUserData);
+      const loginPage = await registerPage.register(registerUserData);
 
       //Assert
       await expect
