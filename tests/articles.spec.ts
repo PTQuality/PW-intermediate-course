@@ -39,7 +39,7 @@ test.describe('Verify articles', () => {
   );
 
   test(
-    'create article with empty body should show error',
+    'create article with empty body should show error @logged',
     { tag: '@GAD-R04-01' },
     async ({}) => {
       //Arrange
@@ -56,7 +56,7 @@ test.describe('Verify articles', () => {
         .toContainText(expectedErrorMessage);
     },
   );
-  test.describe('Verify article title length', () => {
+  test.describe('Verify article title length @logged', () => {
     test(
       'reject article creation with title exceeding 128 characters - show error',
       { tag: '@GAD-R04-02' },
@@ -75,7 +75,7 @@ test.describe('Verify articles', () => {
       },
     );
     test(
-      'article creation with exact 128 characters',
+      'article creation with exact 128 characters @logged',
       { tag: '@GAD-R04-02' },
       async ({ page }) => {
         //Arrange
