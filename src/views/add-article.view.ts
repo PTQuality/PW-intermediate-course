@@ -1,4 +1,5 @@
 import { AddArticleModel } from '@_src/models/article.model';
+import { ArticlePage } from '@_src/pages/article.page';
 import { Locator, Page } from '@playwright/test';
 
 export class AddArticleView {
@@ -16,11 +17,11 @@ export class AddArticleView {
     this.addNewHeader = this.page.locator('body > header');
   }
 
-  async createArticle(article: AddArticleModel): Promise<AddArticleView> {
+  async createArticle(article: AddArticleModel): Promise<ArticlePage> {
     await this.titleInput.fill(article.title);
     await this.bodyText.fill(article.body);
     await this.saveButton.click();
 
-    return new AddArticleView(this.page);
+    return new ArticlePage(this.page);
   }
 }

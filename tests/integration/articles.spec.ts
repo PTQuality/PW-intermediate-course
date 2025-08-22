@@ -1,5 +1,4 @@
 import { prepareRandomArticle } from '@_src/factories/article.factory';
-import { ArticlePage } from '@_src/pages/article.page';
 import { ArticlesPage } from '@_src/pages/articles.page';
 import { AddArticleView } from '@_src/views/add-article.view';
 import { expect, test } from '@playwright/test';
@@ -76,13 +75,13 @@ test.describe('Verify articles', () => {
     test(
       'article creation with exact 128 characters @logged',
       { tag: '@GAD-R04-02' },
-      async ({ page }) => {
+      async ({}) => {
         //Arrange
-        const articlePage = new ArticlePage(page);
         const articleData = prepareRandomArticle(128);
 
         //Act
-        await addArticleView.createArticle(articleData);
+
+        const articlePage = await addArticleView.createArticle(articleData);
 
         //Assert
         await expect(articlePage.articleTitle).toHaveText(articleData.title);
