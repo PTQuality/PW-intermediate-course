@@ -1,5 +1,4 @@
-import { ArticlePage } from '@_src/pages/article.page';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 
 test.describe('Verify articles', () => {
   test(
@@ -7,12 +6,11 @@ test.describe('Verify articles', () => {
     {
       tag: '@GAD-R06-08',
     },
-    async ({ page }) => {
+    async ({ articlePage }) => {
       // Arrange
       const expectedArticleTitle = 'How to write effective test cases';
 
       // Act
-      const articlePage = new ArticlePage(page);
       articlePage.goto(`?id=1`);
 
       // Assert

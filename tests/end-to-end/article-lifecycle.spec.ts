@@ -1,29 +1,19 @@
 import { prepareRandomArticle } from '@_src/factories/article.factory';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 import { AddArticleModel } from '@_src/models/article.model';
-import { ArticlesPage } from '@_src/pages/articles.page';
-import { expect, test } from '@playwright/test';
 
 test.describe.configure({ mode: 'serial' });
 test.describe('Create, verify, delete article @logged', () => {
-  let articlesPage: ArticlesPage;
   let articleData: AddArticleModel;
-
-  test.beforeEach(async ({ page }) => {
-    articlesPage = new ArticlesPage(page);
-
-    await articlesPage.goto();
-  });
 
   test(
     'User can create article with mandatory fields logged',
     { tag: '@GAD-R04-01' },
-    async ({}) => {
+    async ({ addArticleView }) => {
       //Arrange
       articleData = prepareRandomArticle();
 
       //Act
-      const addArticleView = await articlesPage.clickAddArticleButtonLogged();
-      await expect.soft(addArticleView.addNewHeader).toBeVisible();
       const articlePage = await addArticleView.createArticle(articleData);
 
       //Assert
@@ -33,30 +23,38 @@ test.describe('Create, verify, delete article @logged', () => {
       });
     },
   );
-  test('User can access single article', { tag: '@GAD-R04-03' }, async ({}) => {
-    //Arrange
-    // Using articleData from previous test
+  test(
+    'User can access single article',
+    { tag: '@GAD-R04-03' },
+    async ({ articlesPage }) => {
+      //Arrange
+      // Using articleData from previous test
 
-    //Act
-    const articlePage = await articlesPage.gotoArticle(articleData.title);
+      //Act
+      const articlePage = await articlesPage.gotoArticle(articleData.title);
 
-    //Assert
-    await expect(articlePage.articleTitle).toHaveText(articleData.title);
-    await expect(articlePage.articleBody).toHaveText(articleData.body, {
-      useInnerText: true,
-    });
-  });
-  test('User can delete own article', { tag: '@GAD-R04-04' }, async ({}) => {
-    //Arrange
-    const expectedNoResultText = 'No data';
+      //Assert
+      await expect(articlePage.articleTitle).toHaveText(articleData.title);
+      await expect(articlePage.articleBody).toHaveText(articleData.body, {
+        useInnerText: true,
+      });
+    },
+  );
+  test(
+    'User can delete own article',
+    { tag: '@GAD-R04-04' },
+    async ({ articlesPage }) => {
+      //Arrange
+      const expectedNoResultText = 'No data';
 
-    //Act
-    const articlePage = await articlesPage.gotoArticle(articleData.title);
-    await articlesPage.gotoArticle(articleData.title);
-    await articlePage.deleteArticle();
-    articlesPage = await articlesPage.searchForArticle(articleData.title);
+      //Act
+      const articlePage = await articlesPage.gotoArticle(articleData.title);
+      await articlesPage.gotoArticle(articleData.title);
+      await articlePage.deleteArticle();
+      articlesPage = await articlesPage.searchForArticle(articleData.title);
 
-    //Assert
-    await expect(articlesPage.noResultText).toHaveText(expectedNoResultText);
-  });
+      //Assert
+      await expect(articlesPage.noResultText).toHaveText(expectedNoResultText);
+    },
+  );
 });

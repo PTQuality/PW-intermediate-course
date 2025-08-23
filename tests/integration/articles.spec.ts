@@ -1,26 +1,13 @@
 import { prepareRandomArticle } from '@_src/factories/article.factory';
-import { ArticlesPage } from '@_src/pages/articles.page';
-import { AddArticleView } from '@_src/views/add-article.view';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 
 test.describe('Verify articles', () => {
   const expectedErrorMessage = 'Article was not created';
-  let articlesPage: ArticlesPage;
-  let addArticleView: AddArticleView;
-
-  test.beforeEach(async ({ page }) => {
-    articlesPage = new ArticlesPage(page);
-
-    await articlesPage.goto();
-    addArticleView = await articlesPage.clickAddArticleButtonLogged();
-
-    await expect.soft(addArticleView.addNewHeader).toBeVisible();
-  });
 
   test(
     'create article with empty title should show error @logged',
     { tag: '@GAD-R04-01' },
-    async ({}) => {
+    async ({ addArticleView }) => {
       //Arrange
       const articleData = prepareRandomArticle();
       articleData.title = ''; // Set empty title
@@ -39,7 +26,7 @@ test.describe('Verify articles', () => {
   test(
     'create article with empty body should show error @logged',
     { tag: '@GAD-R04-01' },
-    async ({}) => {
+    async ({ addArticleView }) => {
       //Arrange
       const articleData = prepareRandomArticle();
       articleData.body = ''; // Set empty body
@@ -58,7 +45,7 @@ test.describe('Verify articles', () => {
     test(
       'reject article creation with title exceeding 128 characters - show error',
       { tag: '@GAD-R04-02' },
-      async ({}) => {
+      async ({ addArticleView }) => {
         //Arrange
         const articleData = prepareRandomArticle(129);
 
@@ -75,7 +62,7 @@ test.describe('Verify articles', () => {
     test(
       'article creation with exact 128 characters @logged',
       { tag: '@GAD-R04-02' },
-      async ({}) => {
+      async ({ addArticleView }) => {
         //Arrange
         const articleData = prepareRandomArticle(128);
 

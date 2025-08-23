@@ -1,44 +1,43 @@
-import { ArticlesPage } from '@_src/pages/articles.page';
-import { CommentsPage } from '@_src/pages/comments.page';
-import { HomePage } from '@_src/pages/home.page';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 
 test.describe('Verify service main pages', () => {
-  test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
+  test('home page title', { tag: '@GAD-R01-01' }, async ({ homePage }) => {
     //Arrange
     const expectHomepageTitle = 'GAD';
-    const homePage = new HomePage(page);
     //Act
-    await homePage.goto();
 
     // Assert
     const title = await homePage.getTitle();
     expect(title).toContain(expectHomepageTitle);
   });
 
-  test('articles page title', { tag: '@GAD-R01-02' }, async ({ page }) => {
-    //Arrange
-    const expectArticlesTitle = 'Articles';
-    const articlesPage = new ArticlesPage(page);
-    //Act
-    await articlesPage.goto();
+  test(
+    'articles page title',
+    { tag: '@GAD-R01-02' },
+    async ({ articlesPage }) => {
+      //Arrange
+      const expectArticlesTitle = 'Articles';
+      //Act
 
-    // Assert
-    const title = await articlesPage.getTitle();
-    expect(title).toContain(expectArticlesTitle);
-  });
+      // Assert
+      const title = await articlesPage.getTitle();
+      expect(title).toContain(expectArticlesTitle);
+    },
+  );
 
-  test('comments page title', { tag: '@GAD-R01-02' }, async ({ page }) => {
-    //Arrange
-    const expectCommentTitle = 'Comments';
-    const commentsPage = new CommentsPage(page);
-    //Act
-    await commentsPage.goto();
+  test(
+    'comments page title',
+    { tag: '@GAD-R01-02' },
+    async ({ commentsPage }) => {
+      //Arrange
+      const expectCommentTitle = 'Comments';
+      //Act
 
-    // Assert
-    const title = await commentsPage.getTitle();
-    expect(title).toContain(expectCommentTitle);
-  });
+      // Assert
+      const title = await commentsPage.getTitle();
+      expect(title).toContain(expectCommentTitle);
+    },
+  );
   test('home page title simple', async ({ page }) => {
     //Arrange
     // No specific setup needed

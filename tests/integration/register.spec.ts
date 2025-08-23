@@ -1,22 +1,18 @@
 import { prepareRandomUser } from '@_src/factories/user.factory';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 import { RegisterUserModel } from '@_src/models/user.model';
-import { RegisterPage } from '@_src/pages/register.page';
 import { faker } from '@faker-js/faker/locale/en';
-import { expect, test } from '@playwright/test';
 
 test.describe('Verify register', () => {
-  let registerPage: RegisterPage;
   let registerUserData: RegisterUserModel;
 
-  test.beforeEach(async ({ page }) => {
-    registerPage = new RegisterPage(page);
-    await registerPage.goto();
+  test.beforeEach(async () => {
     registerUserData = prepareRandomUser();
   });
   test(
     'register with correct data',
     { tag: ['@GAD-R03-01', '@GAD-R03-02', '@GAD-R03-03'] },
-    async ({}) => {
+    async ({ registerPage }) => {
       //Arrange
       const expectedAlertPopUpText = 'User created';
       const expectedLoginTitle = 'Login';
@@ -50,7 +46,7 @@ test.describe('Verify register', () => {
   test(
     'not register with incorrect data - not valid email',
     { tag: ['@GAD-R03-04'] },
-    async ({}) => {
+    async ({ registerPage }) => {
       //Arrange
       const expectedErrorText = 'Please provide a valid email address';
       registerUserData.userEmail = '#$&';
@@ -67,7 +63,7 @@ test.describe('Verify register', () => {
   test(
     'not register with incorrect data - emailNotProvided',
     { tag: ['@GAD-R03-04'] },
-    async ({}) => {
+    async ({ registerPage }) => {
       //Arrange
       const expectedErrorText = 'This field is required';
 
