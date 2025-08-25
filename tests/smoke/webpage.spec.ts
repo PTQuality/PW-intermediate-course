@@ -1,42 +1,51 @@
-import { ArticlePage } from '../../src/pages/articles.page';
-import { CommentsPage } from '../../src/pages/comments.page';
-import { HomePage } from '../../src/pages/home.page';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 
 test.describe('Verify service main pages', () => {
-  test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
-    //Act
-    const homePage = new HomePage(page);
-    await homePage.goto();
-
-    // Assert
-    const title = await homePage.title();
-    expect(title).toContain('GAD');
-  });
-
-  test('articles page title', { tag: '@GAD-R01-02' }, async ({ page }) => {
+  test('home page title', { tag: '@GAD-R01-01' }, async ({ homePage }) => {
     //Arrange
-    const articlePage = new ArticlePage(page);
+    const expectHomepageTitle = 'GAD';
     //Act
-    await articlePage.goto();
 
     // Assert
-    const title = await articlePage.title();
-    expect(title).toContain('Articles');
+    const title = await homePage.getTitle();
+    expect(title).toContain(expectHomepageTitle);
   });
 
-  test('comments page title', { tag: '@GAD-R01-02' }, async ({ page }) => {
-    //Arrange
-    const commentsPage = new CommentsPage(page);
-    //Act
-    await commentsPage.goto();
+  test(
+    'articles page title',
+    { tag: '@GAD-R01-02' },
+    async ({ articlesPage }) => {
+      //Arrange
+      const expectArticlesTitle = 'Articles';
+      //Act
 
-    // Assert
-    const title = await commentsPage.title();
-    expect(title).toContain('Comments');
-  });
+      // Assert
+      const title = await articlesPage.getTitle();
+      expect(title).toContain(expectArticlesTitle);
+    },
+  );
+
+  test(
+    'comments page title',
+    { tag: '@GAD-R01-02' },
+    async ({ commentsPage }) => {
+      //Arrange
+      const expectCommentTitle = 'Comments';
+      //Act
+
+      // Assert
+      const title = await commentsPage.getTitle();
+      expect(title).toContain(expectCommentTitle);
+    },
+  );
   test('home page title simple', async ({ page }) => {
+    //Arrange
+    // No specific setup needed
+
+    //Act
     await page.goto('');
+
+    //Assert
     await expect(page).toHaveTitle(/GAD/);
   });
 });

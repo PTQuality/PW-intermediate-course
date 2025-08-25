@@ -1,8 +1,10 @@
-import { BasePage } from './base.page';
+import { LoginUserModel } from '@_src/models/user.model';
+import { BasePage } from '@_src/pages/base.page';
+import { WelcomePage } from '@_src/pages/welcome.page';
 import { Locator, Page } from '@playwright/test';
 
 export class LoginPage extends BasePage {
-  url = '/login';
+  url = '/login/';
   emailTextbox: Locator;
   passwordTextbox: Locator;
   loginButton: Locator;
@@ -20,10 +22,11 @@ export class LoginPage extends BasePage {
     this.loginButton = this.page.getByRole('button', { name: 'LogIn' });
     this.loginError = this.page.getByTestId('login-error');
   }
-
-  async login(email: string, password: string): Promise<void> {
-    await this.emailTextbox.fill(email);
-    await this.passwordTextbox.fill(password);
+  async login(loginUser: LoginUserModel): Promise<WelcomePage> {
+    await this.emailTextbox.fill(loginUser.userEmail);
+    await this.passwordTextbox.fill(loginUser.userPassword);
     await this.loginButton.click();
+
+    return new WelcomePage(this.page);
   }
 }

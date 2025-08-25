@@ -1,53 +1,45 @@
-import { ArticlePage } from '../../src/pages/articles.page';
-import { CommentsPage } from '../../src/pages/comments.page';
-import { HomePage } from '../../src/pages/home.page';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '@_src/fixtures/merge.fixture';
 
 test.describe('Verify main menu buttons', () => {
-  test('home page title', { tag: '@GAD-R01-01' }, async ({ page }) => {
+  test('home page title', { tag: '@GAD-R01-01' }, async ({ articlesPage }) => {
     //Arrange
-    const articlePage = new ArticlePage(page);
-    const commentsPage = new CommentsPage(page);
+    const expectCommentsTitle = 'Comments';
 
     //Act
-    await articlePage.goto();
-    await articlePage.mainMenu.commentsButton.click();
+    const commentsPage = await articlesPage.mainMenu.clickCommentsButton();
 
     //Assert
-    const title = await commentsPage.title();
-    expect(title).toContain('Comments');
+    const title = await commentsPage.getTitle();
+    expect(title).toContain(expectCommentsTitle);
   });
+
   test(
     'articles button navigates to articles page',
     { tag: '@GAD-R01-03' },
-    async ({ page }) => {
+    async ({ commentsPage }) => {
       //Arrange
-      const articlePage = new ArticlePage(page);
-      const commentsPage = new CommentsPage(page);
+      const expectArticlesTitle = 'Articles';
 
       //Act
-      await commentsPage.goto();
-      await commentsPage.mainMenu.articlesButton.click();
+      const articlesPage = await commentsPage.mainMenu.clickArticlesButton();
 
       //Assert
-      const title = await articlePage.title();
-      expect(title).toContain('Articles');
+      const title = await articlesPage.getTitle();
+      expect(title).toContain(expectArticlesTitle);
     },
   );
   test(
     'homepage button navigates to home page',
     { tag: '@GAD-R01-03' },
-    async ({ page }) => {
+    async ({ articlesPage }) => {
       //Arrange
-      const articlePage = new ArticlePage(page);
+      const expectHomepageTitle = 'GAD';
 
       //Act
-      await articlePage.goto();
-      await articlePage.mainMenu.homePage.click();
-      const homePage = new HomePage(page);
+      const homePage = await articlesPage.mainMenu.clickHomePageLink();
       //Assert
-      const title = await homePage.title();
-      expect(title).toContain('GAD');
+      const title = await homePage.getTitle();
+      expect(title).toContain(expectHomepageTitle);
     },
   );
 });

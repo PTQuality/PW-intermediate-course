@@ -4,6 +4,12 @@
     "strict": true,
     "module": "CommonJS",
     "sourceMap": true,
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@_config/*": ["config/*"],
+      "@_pw-config": ["playwright.config.ts"],
+      "@_src/*": ["src/*"]
+    }
   }
 }

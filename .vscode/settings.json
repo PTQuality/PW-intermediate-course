@@ -4,5 +4,13 @@
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"
   },
-  "cSpell.words": ["domcontentloaded", "Przemek", "trivago"]
+  "cSpell.words": [
+    "domcontentloaded",
+    "firstname",
+    "lastname",
+    "octavalidate",
+    "Przemek",
+    "trivago"
+  ],
+  "typescript.preferences.importModuleSpecifier": "non-relative"
 }

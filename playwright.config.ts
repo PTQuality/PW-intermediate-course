@@ -1,8 +1,12 @@
+import { BASE_URL } from '@_config/env.config';
 import { defineConfig, devices } from '@playwright/test';
+import path from 'path';
+
+export const STORAGE_STATE = path.join(__dirname, 'tmp/session.json');
 
 export default defineConfig({
   testDir: './tests',
-  globalSetup: 'src/global-setup.ts',
+  globalSetup: 'config/global.setup.ts',
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
@@ -10,7 +14,7 @@ export default defineConfig({
   workers: undefined,
   reporter: 'html',
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: BASE_URL,
     actionTimeout: 0,
     trace: 'on',
     video: 'retain-on-failure',
@@ -19,8 +23,22 @@ export default defineConfig({
 
   projects: [
     {
-      name: 'chromium',
+      name: 'chromium-non-logged',
+      grepInvert: /@logged/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'setup',
+      testMatch: '*.setup.ts',
+    },
+    {
+      name: 'firefox-logged',
+      grep: /@logged/,
+      dependencies: ['setup'],
+      use: {
+        storageState: STORAGE_STATE,
+        ...devices['Desktop Chrome'],
+      },
     },
   ],
 });
