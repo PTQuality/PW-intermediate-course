@@ -10,6 +10,9 @@ interface ArticleCreationContext {
 
 interface ArticleFixtures {
   createRandomArticle: ArticleCreationContext;
+  randomArticle: (
+    articleData?: AddArticleModel,
+  ) => Promise<ArticleCreationContext>;
 }
 
 export const articleTest = pageObjectTest.extend<ArticleFixtures>({
@@ -21,5 +24,15 @@ export const articleTest = pageObjectTest.extend<ArticleFixtures>({
       articleData,
       articlePage,
     });
+  },
+  randomArticle: async ({ addArticleView }, use) => {
+    const create = async (
+      articleData?: AddArticleModel,
+    ): Promise<ArticleCreationContext> => {
+      const finalArticleData = articleData ?? prepareRandomArticle();
+      const articlePage = await addArticleView.createArticle(finalArticleData);
+      return { articleData: finalArticleData, articlePage };
+    };
+    await use(create);
   },
 });
